@@ -1,0 +1,1043 @@
+/* ===== RESET Y CONFIGURACIÓN BÁSICA ===== */
+
+
+/* Elimina márgenes y paddings por defecto de todos los elementos */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Variables CSS para los colores institucionales */
+
+:root {
+    --color-azul-principal: #1e3a8a;
+    /* Azul principal */
+    --color-azul-claro: #3b82f6;
+    /* Azul más claro */
+    --color-amarillo: #fbbf24;
+    /* Amarillo institucional */
+    --color-amarillo-claro: #fde047;
+    /* Amarillo más claro */
+    --color-blanco: #ffffff;
+    /* Blanco */
+    --color-gris-texto: #374151;
+    /* Gris para texto */
+    --color-gris-claro: #f3f4f6;
+    /* Gris muy claro */
+}
+
+
+/* Configuración base del body */
+
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--color-gris-texto);
+    background-color: var(--color-blanco);
+}
+
+/* Contenedor principal para centrar contenido */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+
+}
+
+/* ===== HEADER STYLES ===== */
+
+
+/* Estilos del encabezado principal con colores institucionales */
+
+.header {
+    background: linear-gradient(135deg, var(--color-azul-principal) 0%, var(--color-azul-claro) 100%);
+    box-shadow: 0 4px 15px rgba(30, 58, 138, 0.2);
+    position: relative; /*sirve para mover el menu de nav y el head segun su posicion*/
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+
+/* Contenedor del header - diseño flex */
+
+.header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permitir que se envuelva en móviles */
+  
+
+}
+
+
+/* ===== LOGO STYLES ===== */
+
+
+/* Contenedor del logo */
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.ft {
+width: 70px;
+height: 70px;
+}
+.redes-sociales {
+    padding-left: 100px;
+    display: block;
+    text-align: center;
+   
+}
+/* Estilos para el logo como imagen */
+
+.logo {
+    height: 100px;
+    width: auto;
+    border-radius: 8px;
+    border: 3px solid var(--color-amarillo);
+}
+
+
+/* Estilos para el logo como texto */
+
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--color-blanco);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    letter-spacing: 3px;
+    background: linear-gradient(45deg, var(--color-blanco), var(--color-amarillo));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+
+/* ===== NAVIGATION STYLES ===== */
+
+
+/* Menú de navegación */
+
+.nav {
+    display: flex;
+    align-items: center;
+}
+
+
+/* Lista del menú */
+
+.nav-list {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    justify-items: left;
+}
+
+
+/* Items individuales del menú */
+
+.nav-item {
+    position: relative;
+    justify-content: left;
+}
+
+
+/* Enlaces del menú */
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-blanco);
+    font-weight: 500;
+    font-size: 1rem;
+    padding: 10px 15px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Efecto hover en los enlaces */
+
+.nav-link:hover {
+    background-color: var(--color-amarillo);
+    color: var(--color-azul-principal);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(251, 191, 36, 0.4);
+}
+
+
+/* Efecto de línea animada bajo los enlaces */
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--color-amarillo);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+
+/* ===== MENU HAMBURGUESA PARA MÓVILES ===== */
+
+
+/* Botón hamburguesa (oculto por defecto) */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    gap: 4px;
+}
+
+
+/* Líneas del menú hamburguesa */
+
+.menu-toggle span {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--color-blanco);
+    transition: all 0.3s ease;
+    border-radius: 2px;
+}
+
+
+/* Animación del menú hamburguesa cuando está activo */
+
+.menu-toggle.menu-active span:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+    background-color: var(--color-amarillo);
+}
+
+.menu-toggle.menu-active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.menu-active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+    background-color: var(--color-amarillo);
+}
+
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+
+
+/* Estilos para el contenido principal */
+
+
+/* Sección hero */
+
+/*Estilos del Contenedor Principal (.hero) */
+.hero {
+    /* CRUCIAL: Necesario para posicionar correctamente el pseudo-elemento de fondo */
+    position: relative; 
+    
+    /* Le quitamos la imagen de fondo a este selector */
+    background-image: none; 
+    
+    
+    text-align: center;
+    border-bottom: 4px solid var(--color-amarillo);
+    margin-bottom: 4rem; /*limita o expande el espacio entre el container*/
+    
+    /* El padding debe ser suficiente para que se vea el fondo */
+    padding: 200px; 
+    padding-bottom: 15rem;
+    
+    /* Le damos un alto índice Z para asegurar que el contenido (el texto) esté delante */
+    z-index: 2; 
+}
+
+/* 2. El Elemento Pseudo (La Capa de la Imagen Opaca) */
+.hero::before {
+    content: ""; /* Obligatorio */
+    
+    /* Posicionamiento y tamaño para que cubra todo el 'div' padre (.hero) */
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    
+    /* CRUCIAL: Lo ponemos en una capa inferior. Queda DETRÁS del texto (z-index: 2) */
+    z-index: 1; 
+
+
+    background-image: url(../img/fondoescolar.jpeg);
+    background-size: cover;
+    background-position: center;
+
+    opacity: 30%; /* Cambia este valor (0.0 es transparente, 1.0 es sólido) */
+}
+
+.hero h2 {
+    color: #0b1d86;
+    margin-bottom:20px;
+    font-weight: 500;
+    font-weight: bold; /*para que el texto base ya sea grueso */
+    font-size: 30px;
+
+    text-shadow:
+    /* Contorno completo (sin desenfoque) */
+    -3px -3px 0 var(--color-amarillo),  /* Izq-Arriba */
+     3px -3px 0 var(--color-amarillo),  /* Der-Arriba */
+    -3px  3px 0 var(--color-amarillo),  /* Izq-Abajo */
+     3px  3px 0 var(--color-amarillo),  /* Der-Abajo */
+     3px  3px 0 var(--color-amarillo);  /* Desplazamiento adicional para un efecto 3D suave */
+}
+
+  
+.hero p {
+    font-size: 500px;
+    color:var(--color-blanco);
+    max-width: 770px;
+    margin: 0 auto;
+    font-weight: bold; /* Hace el texto negrita */
+    text-shadow:
+    /* Contorno completo (sin desenfoque) */
+    -2px -2px 0 var(--color-amarillo),  /* Izq-Arriba */
+     2.5px -2.5px 0 var(--color-amarillo),  /* Der-Arriba */
+    -2px  2px 0 var(--color-amarillo),  /* Izq-Abajo */
+     2.5px  2.5px 0 var(--color-amarillo),  /* Der-Abajo */
+     1px  1px 0 var(--color-amarillo);  /* Desplazamiento adicional para un efecto 3D suave */
+}
+
+
+
+/*=====   SWIPER =====*/
+.swiper {
+
+  max-width: 30rem; /* El ancho del slider */
+  max-height: 30rem; /* La altura para el slider */
+  border: 5px solid var(--color-azul-principal); 
+}
+
+.swiper h2 {
+    text-align: center;
+    background-color: #3b82f6;
+    color: white;
+
+}
+
+/*Estilos para el contenido de las diapositivas (opcional)*/
+.swiper-slide {
+  text-align: center;
+  font-size: 18px;
+  background: #fff; /* Color de fondo de las diapositivas */
+  
+
+  /* Centrar el contenido de la diapositiva */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.swiper-slide {
+  width: 100%; /*AJUSTAR ANCHURA*/
+  height: 100%; /* <--- AJUSTAR ESTE VALOR: Altura deseada para todas tus imágenes */
+  display: flex; /* Para centrar la imagen dentro del slide */
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Esto asegura que la imagen no se salga si es muy grande */
+}
+
+.swiper-slide img {
+  width: 500px; /* La imagen siempre ocupará el 100% del ancho del slide */
+  height: 500px; /* La imagen siempre ocupará el 100% de la altura del slide */
+  
+  /* 🔑 Propiedad clave para achicar y mantener la proporción: */
+  object-fit: fill; 
+  
+  /* Opciones de object-fit:
+    - contain: 
+    - cover:    Rellena el contenedor, recortando las partes sobrantes de la imagen, pero sin dejar espacios vacíos.
+    - fill:     Rellena el contenedor, pero puede estirar o comprimir la imagen, distorsionando la proporción. (Evitar)
+  */
+}
+
+
+
+.containerdates {
+    display: block;
+}
+
+/* ======================================= */
+/* === AJUSTE DE LA ESTRUCTURA DEL MAIN === */
+/* ======================================= */
+
+/* 1. Contenedor principal para la sección de 2 columnas */
+.main-content-grid {
+    display: flex;
+    justify-content: space-between; /* Espacio entre las columnas */
+    gap: 40px; /* Espacio entre los bloques */
+    margin-bottom: 40px;
+}
+
+/* 2. Columna Izquierda (Horario/Inscripciones) */
+.sidebar {
+    width: 35%; /* La barra lateral ocupa menos espacio */
+    min-width: 300px;
+    display: flex; /* Para que Horario e Inscripciones se apilen */
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* 3. Columna Derecha (Noticias/Populares) */
+.primary-content {
+    width: 65%; /* El contenido principal ocupa más espacio */
+    max-width: 800px; /* Limita el ancho máximo del contenido */
+}
+
+/* Ajuste del Ancho de Horario/Inscripciones para que ocupen su contenedor */
+.horario, .inscripciones {
+    /* Las reglas de width: 300px; y margin: 20px auto; deben ser eliminadas o ajustadas */
+    width: 100%; /* Ahora ocuparán todo el ancho de .sidebar (35%) */
+    margin: 0; /* Elimina el centrado innecesario */
+}
+
+.horario {
+    /* Mismas propiedades de estructura que el contenedor .inscripciones */
+    width: 300px; /* Ancho consistente */
+    margin: 0 20px 20px 200px; /* Centra el bloque en la página */
+    border: 1px solid #ccc;
+    border-radius: 8px; /* Bordes redondeados */
+    overflow: hidden; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra */
+    display: block;
+}
+
+/* Estilo para el título principal (Fondo azul oscuro) */
+.horario h2 {
+    /* Mismas propiedades de estilo que el h2 de .inscripciones */
+    background-color: var(--color-azul-principal); /* Color azul oscuro */
+    color: white;
+    padding: 15px 10px;
+    margin: 0; 
+    text-align: center;
+    font-size: 1.5em;
+}
+
+/* Estilo para los párrafos (las horas) */
+.horario p {
+    padding: 10px 20px; /* Relleno interior para que el texto no toque los bordes */
+    margin: 0; /* Elimina márgenes por defecto */
+    border-bottom: 1px solid #eee; /* Línea de separación sutil entre las horas */
+    font-size: 1.1em;
+    color: #333;
+}
+
+/* Eliminar el borde inferior del último párrafo */
+.horario p:last-child {
+    border-bottom: none;
+    padding-bottom: 15px; /* Un poco más de espacio al final */
+}
+
+/* --- 1. Estilos del Contenedor Principal (.inscripciones) --- */
+/* ------------------------------------------- */
+.inscripciones {
+    width: 300px;
+    margin: 20px auto 54px auto; /* Agregamos margen inferior para separarlo */
+    /* Mantenemos tus estilos de .inscripciones */
+    background-color: #eee; 
+    border: 2px solid black;
+    border-radius: 12px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  /*"Inscripciones 2026" y "Requisitos" */
+  text-align: initial; 
+}
+.list-requisitos{
+border: solid blue;
+}
+
+/* ------------------------------------------- */
+/* --- 2. Estilos del Título Azul (H2 dentro de .inscripciones) --- */
+/* ------------------------------------------- */
+/* Contenedor principal para la tarjeta */
+.inscripciones {
+    /* Define el ancho y aplica un fondo claro */
+    width: 300px; /* Ajusta este valor si es necesario */
+    margin: 0 20px 20px 200px; /* Centra el bloque en la página */
+    border: 1px solid #ccc;
+    border-radius: 8px; /* Bordes redondeados */
+    overflow: hidden; /* **Importante** para que el border-radius afecte a los elementos internos */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Sombra sutil */
+    margin-bottom: 15px;
+    display: block;
+}
+
+/* Estilo para el título principal (Fondo azul oscuro) */
+.inscripciones h2 {
+    background-color: var(--color-azul-principal); /* Color azul oscuro similar al de la imagen */
+    color: white;
+    padding: 15px 10px;
+    margin: 0; /* Elimina el margen por defecto para que no haya espacios */
+    text-align: center;
+    font-size: 1.5em;
+}
+
+/* Estilo para el subtítulo "Requisitos" */
+.inscripciones h3 {
+    padding: 10px;
+    margin: 0;
+    text-align: center;
+    font-weight: 1.5px; /* Para que no sea tan grueso como el h2 */
+    font-size: 1.2em;
+}
+
+/* Lista de requisitos */
+.inscripciones ul {
+    /*Establece un margen izquierdo que empuje la lista hacia adentro */
+    margin-left: 0;
+    /*El padding define el espacio interno del recuadro */
+    padding-left: 10px;
+    /*Indica que la viñeta debe estar DENTRO de la caja del <li> */
+    list-style-position: inside; 
+    
+    /* Estilo general para la lista */
+    padding-right: 10px;
+    padding-bottom: 15px;
+    list-style-type: disc; /* Asegura que se vean las viñetas (puntos) */
+}
+
+/* Elementos de la lista */
+.inscripciones li {
+    /* Ajusta el espacio entre los elementos de la lista */
+    padding: 5px 0;
+    /* El borde inferior separa visualmente los requisitos, como en la imagen */
+    border-bottom: 1px solid #eee; 
+}
+
+/* Eliminar el borde inferior del último elemento para que se vea limpio */
+.inscripciones li:last-child {
+    border-bottom: none;
+}
+
+/* === AJUSTE DE NOTICIAS y PROFESORES POPULARES === */
+
+
+.profesores-populares {
+    padding: 15px;
+    border: 1px solid var(--color-gris-claro);
+    margin: 0 190px 20px 27px; /* Centra el bloque en la página */
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.profesores-populares ol {
+    list-style: none; /* Elimina el número por defecto */
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--color-azul-principal);
+    background-color: #91b9f8;
+    margin-bottom: 10px;
+    text-align: center;
+}
+.profesores-populares li {
+    font-weight: 500;
+    list-style: disc;
+    margin-left: 20px;
+}
+.profesores-populares p {
+    font-style: italic;
+    color: var(--color-amarillo);
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.historia {
+    text-align: center;
+}
+
+/* ===== AJUSTE DE SUB-14 Y SUB-18 ===== */
+/* Para que sub-14 y sub-18 estén en la misma línea */
+.sub14 {
+    text-align: center;
+}
+
+.subimagen {
+    border: 15px solid #c5a803;
+    border-radius: 10px;
+}
+.sub18 {
+   text-align: center;
+   padding-bottom: 18px;
+}
+
+.biografia {
+    clear: both; 
+    text-align: center;
+    border: 2px solid var(--color-azul-principal);
+    background-color: #161697;
+    margin-bottom: 20px;
+}
+.biografia a {
+    text-decoration: none;
+}
+
+
+    .biografia img{
+        width: 100%;
+        width: 200px;
+        height: 200px;
+        padding-bottom: 50px;
+        padding-left: 15px;
+        float: left;
+        margin: 0px 30px 30px 0;/*centra todo el contenedor principal*/ 
+        
+    }
+
+.biografia p{
+    text-align: justify;/*Justifica el texto de los parrafos*/
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    padding-right: 1rem;
+    padding-left: 0rem;
+}
+.boton {
+    background-color:#3654ff ; /*Cambia el color de fondo del boton*/
+    border: 2px solid black; /*Coloca un borde al boton*/
+    padding: 10px 30px; /*cambia el espacio del boton que esta en un elemento*/
+    display: inline-block; /*adapta el boton a la pantalla*/
+    margin-top: 1,0px; /*modifica el boton de manera vertical*/
+    margin-bottom: 15px; /*modifica el boton abajo*/
+    color: #ffffff;  /*propiedad para elegir el color de la fuente*/
+    text-decoration: none; /*Coloca el color del trazo*/
+    text-transform: uppercase; /*Especifica el cambio de mayusculas y minusculas*/
+    font-size: 18px;  /*cambia el tipo de letra a mi fuente principal*/
+    transition-property: 0.3s ease-in-out;/*Dan un cambio de animación*/
+    
+}
+.boton a {
+    color: white;
+}
+.boton:hover {
+    background-color: var(--color-amarillo); /*Cambia el color de fondo del boton.hover*/
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    height: 20rem;
+    width: 30rem;
+}
+
+/* ===== FOOTER ===== */
+
+
+/* Estilos del pie de página */
+
+.footer {
+   background-color: #162fc0;
+    padding-top: 40px; /*coloca el espacio o área del alrededor de un elemento*/
+    margin-top: 70px;/*establece el margen superior de un elemento*/
+    color: #ffffff;/*propiedad para elegir el color de la fuente*/
+    text-align: center;/*Justifica el texto de los parrafos*/
+    
+    
+}
+.footer h3{
+    color: var(--color-amarillo);/*propiedad para elegir el color de la fuente*/
+    text-align: center;
+} 
+
+footer p{
+    text-align: auto;
+    margin-left: 2rem;
+}
+.footer a {
+    color: #fff;/*propiedad para elegir el color de la fuente*/
+    text-decoration: none; /*Coloca el color del trazo*/
+    font-size: 27px;
+    margin-right: 20px;
+}
+
+.footer-columna{
+    font-size: 13.9px; /*cambia el tamaño de todas letras*/
+    margin-left: 1,5rem;
+    margin-right: 2rem;
+}
+@media (min-width:768px) {
+    .footer-columna .seccion-footer{
+        float: left;
+        width: 50%;
+        text-align: center;/*Justifica el texto de los parrafos*/ 
+
+      
+    }
+
+    .footer-columna .seccion-footer{
+        float: left;
+        width: 50%;
+        font-size: 15px;
+        text-align: auto;/*Justifica el texto de los parrafos*/
+    
+    }
+}
+/*COPYRIGTH*/
+
+.copyrigth {
+    background-color: #2c08afc0; /*Cambia el color de fondo del copyrigth*/
+    margin: 50px 0 0 0;/*centra todo el contenedor principal*/ 
+    padding: 20px 0;/*cambia el espacio del copyrigth que esta en un elemento*/
+    text-align: center;
+}
+
+/* ===== DISEÑO MENÚ HAMBURGUESA ===== */
+
+
+/* Tablet - hasta 768px */
+
+@media screen and (max-width: 768px) {
+    /* Muestra menú hamburguesa */
+    .menu-toggle {
+        display: flex;
+    }
+    /* Ocultar navegación por defecto en móviles */
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(135deg, var(--color-azul-principal) 0%, var(--color-azul-claro) 100%);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+    }
+    /* Mostrar navegación cuando está activa */
+    .nav.nav-active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+    }
+    /* Lista vertical en móviles */
+    .nav-list {
+        flex-direction: column;
+        gap: 0;
+        padding: 0 130px;
+
+    }
+    /* Items del menú en móviles */
+    .nav-item {
+        width: 100%;
+        text-align: center;
+        border-bottom: 3px solid rgba(255, 255, 255, 0.1);
+    }
+    /* Enlaces en móviles */
+    .nav-link {
+        display: block;
+        width: 100%;
+        padding: 15px 25px;
+        border-radius: 0;
+        border-bottom: 3px solid transparent;
+    }
+    .nav-link:hover {
+        background-color: var(--color-amarillo);
+        border-bottom-color: var(--color-azul-principal);
+    }
+    /* Ajustes del logo en móviles */
+    .logo-text {
+        font-size: 1.4rem;
+    }
+    /* Hero responsive */
+    .hero h2 {
+        font-size: 2rem;
+    }
+    .hero p {
+        font-size: 1rem;
+        padding: 0 20px;
+    }
+    /* Reglas para apilar el contenido principal */
+    .horario, 
+    .inscripciones,
+    .profesores-populares,
+    .sub14, 
+    .sub18 {
+        float: none; 
+        width: 100% ; /* Asegura que ocupe todo el ancho disponible */
+        margin: 12px auto; /* Centra el bloque y le da espacio vertical */
+    }
+
+}
+
+
+
+/* Móviles pequeños - hasta 480px */
+
+@media screen and (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+    .header {
+        padding: 10px 0;
+    }
+    .logo-text {
+        font-size: 1.2rem;
+    }
+    .hero {
+        padding: 60px 0;
+    }
+    .hero h2 {
+        font-size: 1.8rem;
+    }
+    .nav-link {
+        font-size: 0.9rem;
+    }
+    .horario, 
+    .inscripciones,
+    .profesores-populares,
+    .sub14, 
+    .sub18 {
+        float: none; 
+        width: 100% ; /* Asegura que ocupe todo el ancho disponible */
+        margin: 1,2rem auto; /* Centra el bloque y le da espacio vertical */
+    }
+
+}
+
+
+/* Pantallas grandes - más de 1200px */
+
+@media screen and (min-width: 1200px) {
+    .nav-list {
+        gap: 40px;
+    }
+    .nav-link {
+        font-size: 1.1rem;
+        padding: 1,2px 20px;
+    }
+    .hero h2 {
+        font-size: 3rem;
+    }
+    .hero p {
+        font-size: 1.4rem;
+    }
+}
+
+
+
+
+/* ===== ANIMACIONES ADICIONALES ===== */
+
+
+/* Animación de entrada suave */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* Aplicar animación al hero */
+
+.hero {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+
+/* Efecto de pulso en el logo */
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.logo-text:hover {
+    animation: pulse 0.6s ease-in-out;
+}
+
+/*TABLA PLANTEL DOCENTE*/
+table {
+ width: 80%;
+ border-collapse: collapse;
+ font-family: Arial, sans-serif;  /*tipo de letra para los parrafos*/
+ margin-bottom: 20px; /* Espacio inferior para separar de otros elementos */
+}
+
+th, td {
+ border: 3px solid #161697; /* Azul más oscuro para los bordes de las celdas */
+ padding: 10px;
+ text-align: left;
+}
+
+thead th {
+ background-color: #f1c40f; /* Amarillo para el encabezado */
+ color: #fff; /* Texto blanco para contraste */
+ font-weight: bold;
+}
+
+tbody tr:nth-child(even) {
+ background-color: #ecf0f1; /* Gris claro para filas pares, para mejorar la lectura */
+}
+
+tbody tr:hover {
+ background-color: #e67e22; /* Naranja suave al pasar el ratón */
+ color: #fff;
+}
+
+.seccion {
+ background-color: #162fc0; /* Azul para el encabezado de sección */
+ color: #fff;
+ font-weight: bold;
+ text-align: center;
+ padding: 10px;
+}
+
+h1 {
+ color: #3498db; /* Azul para el título principal */
+ text-align: center;
+ margin-bottom: 20px;
+}
+
+/*CALENDARIO*/
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px; /* Espacio entre los meses */
+    padding: 40px;
+    background-color: #f4f4f4;
+}
+
+.month-container {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 11px;
+    width: 400px; /* Ancho fijo para cada mes */
+    text-align: center;
+}
+
+.month-title {
+    font-size: 1.5em;
+    color: #333;
+    margin-bottom: 3px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 días de la semana */
+    gap: 0,1px;
+}
+
+.day-name, .day-number {
+    padding: 8px;
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7em;
+}
+
+.day-name {
+    background-color: #3498db; /* Azul para los nombres de los días */
+    color: white;
+    font-weight: bold;
+}
+
+.day-number {
+    background-color: #e0e0e0; /* Gris claro para los días */
+    cursor: pointer; /* Indica que es interactivo */
+    transition: background-color 0.3s ease;
+}
+
+.day-number:hover {
+    background-color: #f1c40f; /* Amarillo al pasar el ratón */
+    color: white;
+}
+
+
+/**ENTRADAS DE article**/
+.justi {
+    color: var(--color-blanco);
+    text-align: center;
+}
+.jus {
+    color: var(--color-amarillo-claro);  
+text-align: center;
+    background: linear-gradient(90deg,rgba(14, 19, 56, 1) 0%, rgba(51, 0, 255, 1) 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.luz {
+    border: 0.5rem solid var(--color-amarillo-claro); /*coloca el tamño y el color de los bordes del cuerpo*/
+    background: #ac0a0ac2;
+}
+.h h1, h2{
+    color: #00b8e4;/*propiedad para elegir el color de la fuente*/
+}
+
+.entrada {
+    padding: 1rem;/*el espacio entre el borde interno*/
+    border: 0.5rem solid var(--color-amarillo-claro); /*coloca el tamño y el color de los bordes del cuerpo*/
+    background: #0e1338;
+    background: linear-gradient(90deg,rgba(14, 19, 56, 1) 0%, rgba(51, 0, 255, 1) 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+    }
+
+.Bicentenario{
+    border: 10px solid #0e1338;
+    background: linear-gradient(90deg,rgba(14, 19, 56, 1) 0%, rgba(51, 0, 255, 1) 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    border: 0.5rem solid var(--color-amarillo-claro); /*coloca el tamño y el color de los bordes del cuerpo*/
+}
+
+.entrada img{
+    width: 20rem;
+    height: 15rem;
+    border: 10px solid #0e1338;
+        background: linear-gradient(90deg,rgba(14, 19, 56, 1) 0%, rgba(51, 0, 255, 1) 100%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+@media (min-width:480px) {
+    .entrada img{
+        width: 300px;
+        float: left;
+        margin: 0 30px 30px 0;/*centra todo el contenedor principal*/ 
+    }
+}
+
+.entrada p{
+    text-align: justify;/*Justifica el texto de los parrafos*/
+    background-color: var(--color-blanco);
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    padding-right: 1rem;
+    padding-left: 1rem;
+}
